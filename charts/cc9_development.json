@@ -1,0 +1,320 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+      "text": {
+    "expr": "'Urbanisation and income across Asia in ' + selectedYear"
+  },
+    "subtitle": [
+      "Bubble size indicates population",
+      "Source: World Bank"
+    ],
+    "anchor": "start",
+    "font": "sans-serif",
+    "fontSize": 19,
+    "subtitleFontSize": 12,
+    "subtitleLineHeight": 17,
+    "subtitlePadding": 7,
+    "offset": 14
+  },
+  "width": 535,
+  "height": 320,
+  "data": {
+    "url": "https://raw.githubusercontent.com/naina-jose/naina-jose.github.io/main/data/cc9_development.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "GDP": "number",
+        "Population": "number",
+        "Year": "number",
+        "Urbanisation": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "selectedYear",
+      "value": 2025,
+      "bind": {
+        "input": "range",
+        "min": 2000,
+        "max": 2025,
+        "step": 1,
+        "name": "Year  "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.Year == selectedYear"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.76,
+        "stroke": "white",
+        "strokeWidth": 0.6
+      },
+      "encoding": {
+        "x": {
+          "field": "GDP",
+          "type": "quantitative",
+          "scale": {
+            "type": "log",
+            "domain": [
+              200,
+              100000
+            ],
+            "nice": false
+          },
+          "axis": {
+            "title": "GDP per capita (constant 2015 US$, log scale)",
+            "format": "$,.0f",
+            "values": [
+              250,
+              500,
+              1000,
+              2500,
+              5000,
+              10000,
+              25000,
+              75000
+            ],
+            "labelAngle": 0,
+            "labelOverlap": false
+          }
+        },
+        "y": {
+          "field": "Urbanisation",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ],
+            "range": [
+              310,
+              14
+            ]
+          },
+          "axis": {
+            "title": "Percentage of population living in urban areas (%)",
+            "labelExpr": "datum.value + '%'",
+            "values": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          }
+        },
+        "size": {
+        "field": "Population",
+        "type": "quantitative",
+        "scale": {
+          "domain": [0, 1500000000],
+          "range": [150, 4000]
+          },
+        "legend": null
+        },
+        "color": {
+          "field": "Region",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Central Asia",
+              "East Asia",
+              "South Asia",
+              "Southeast Asia",
+              "West Asia"
+            ],
+            "range": [
+              "#7850a1",
+              "#9E527B",
+              "#7B9E52",
+              "#c5800b",
+              "#527B9E"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "direction": "horizontal",
+            "columns": 5,
+            "symbolOpacity": 1
+          }
+        },
+        "order": {
+          "field": "Population",
+          "type": "quantitative",
+          "sort": "descending"
+        },
+        "tooltip": [
+          {
+            "field": "Country",
+            "type": "nominal"
+          },
+          {
+            "field": "Region",
+            "type": "nominal"
+          },
+          {
+            "field": "Year",
+            "title": "Year",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "GDP",
+            "title": "GDP per person (2015 US$)",
+            "type": "quantitative",
+            "format": "$,.0f"
+          },
+          {
+            "field": "Urbanisation",
+            "title": "Urban share (%)",
+            "type": "quantitative",
+            "format": ".2f"
+          },
+          {
+            "field": "Population",
+            "title": "Population",
+            "type": "quantitative",
+            "format": ",d"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.ISO3 === 'IND' || datum.ISO3 === 'CHN'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#ffffff"
+      },
+      "encoding": {
+        "x": {
+          "field": "GDP",
+          "type": "quantitative",
+          "scale": {
+            "type": "log",
+            "domain": [
+              200,
+              100000
+            ],
+            "nice": false
+          },
+          "axis": {
+            "title": "GDP per capita (constant 2015 US$, log scale)",
+            "format": "$,.0f",
+            "values": [
+              250,
+              500,
+              1000,
+              2500,
+              5000,
+              10000,
+              25000,
+              75000
+            ],
+            "labelAngle": 0,
+            "labelOverlap": false
+          }
+        },
+        "y": {
+          "field": "Urbanisation",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ],
+            "range": [
+              310,
+              14
+            ]
+          },
+          "axis": {
+            "title": "",
+            "labelExpr": "datum.value + '%'",
+            "values": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          }
+        },
+        "text": {
+          "field": "Country"
+        },
+        "tooltip": [
+          {
+            "field": "Country",
+            "type": "nominal"
+          },
+          {
+            "field": "Region",
+            "type": "nominal"
+          },
+          {
+            "field": "Year",
+            "title": "Year",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "GDP",
+            "title": "GDP per person (2015 US$)",
+            "type": "quantitative",
+            "format": "$,.0f"
+          },
+          {
+            "field": "Urbanisation",
+            "title": "Urban share (%)",
+            "type": "quantitative",
+            "format": ".2f"
+          },
+          {
+            "field": "Population",
+            "title": "Population",
+            "type": "quantitative",
+            "format": ",d"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "axis": {
+      "gridDash": [
+        3,
+        4
+      ],
+      "gridColor": "#e4dedb",
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 7,
+      "titlePadding": 12,
+      "labelFontSize": 11,
+      "titleFontSize": 12
+    },
+    "legend": {
+      "orient": "bottom",
+      "labelFontSize": 11,
+      "columnPadding": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}
