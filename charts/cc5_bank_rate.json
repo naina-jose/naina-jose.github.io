@@ -1,0 +1,127 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 550,
+  "height": 300,
+  "title": {
+    "text": "UK Bank Rate, 2000\u20132025",
+    "subtitle": [
+      "Rate after each change, 13 January 2000 to 18 December 2025",
+      "Source: Bank of England via Hawkdove"
+    ],
+    "anchor": "start",
+    "fontSize": 20,
+    "color": "#570d16",
+    "subtitlePadding": 6,
+    "offset": 15
+  },
+  "data": {
+    "url": "https://naina-jose.github.io/data/cc5_bank_rate.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "Date": "utc:%Y-%m-%d",
+        "Bank_Rate": "number",
+        "Change": "number"
+      }
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "Date",
+      "type": "temporal",
+      "title": null,
+      "scale": {
+        "type": "utc",
+        "nice": false
+      },
+      "axis": {
+        "format": "%Y",
+        "grid": false,
+        "values": [
+          947721600000,
+          1104537600000,
+          1262304000000,
+          1420070400000,
+          1577836800000,
+          1735689600000
+        ]
+      }
+    },
+    "y": {
+      "field": "Bank_Rate",
+      "type": "quantitative",
+      "title": "Bank Rate (%)",
+      "scale": {
+        "domain": [
+          0,
+          6.25
+        ]
+      },
+      "axis": {
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "interpolate": "step-after",
+        "strokeWidth": 2.6,
+        "color": "#761b32"
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 42,
+        "color": "#761b32",
+        "opacity": 1,
+        "stroke": "white",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "Date",
+            "type": "temporal",
+            "format": "%d %b %Y",
+            "formatType": "utc"
+          },
+          {
+            "field": "Bank_Rate",
+            "type": "quantitative",
+            "title": "Bank Rate (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "Change",
+            "type": "quantitative",
+            "title": "Change (percentage points)",
+            "format": "+.2f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "domain": false,
+      "gridColor": "#e8dfdc",
+      "ticks": false,
+      "labelPadding": 7,
+      "titlePadding": 10
+    }
+  }
+}

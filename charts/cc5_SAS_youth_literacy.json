@@ -1,0 +1,406 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 550,
+  "height": 350,
+  "title": {
+    "text": "Youth literacy rates across South Asia",
+    "subtitle": "Percentage of 15–24-year-olds who can read and write, 2001–2024",
+    "anchor": "start"
+  },
+  "data": {
+    "values": [
+      {
+        "Country": "Bangladesh",
+        "Year": 2001,
+        "Value": 63.619999
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2007,
+        "Value": 87.61
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2011,
+        "Value": 77.980003
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2012,
+        "Value": 77.830002
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2013,
+        "Value": 85.529999
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2014,
+        "Value": 85.550003
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2015,
+        "Value": 87.889999
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2016,
+        "Value": 92.239998
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2017,
+        "Value": 92.949997
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2018,
+        "Value": 93.300003
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2019,
+        "Value": 94.860001
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2020,
+        "Value": 94.459999
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2021,
+        "Value": 94.830002
+      },
+      {
+        "Country": "Bangladesh",
+        "Year": 2022,
+        "Value": 93.449997
+      },
+      {
+        "Country": "India",
+        "Year": 2001,
+        "Value": 76.43
+      },
+      {
+        "Country": "India",
+        "Year": 2006,
+        "Value": 81.129997
+      },
+      {
+        "Country": "India",
+        "Year": 2010,
+        "Value": 87.933741
+      },
+      {
+        "Country": "India",
+        "Year": 2011,
+        "Value": 86.139999
+      },
+      {
+        "Country": "India",
+        "Year": 2012,
+        "Value": 89.965758
+      },
+      {
+        "Country": "India",
+        "Year": 2016,
+        "Value": 90.290001
+      },
+      {
+        "Country": "India",
+        "Year": 2018,
+        "Value": 94.606279
+      },
+      {
+        "Country": "India",
+        "Year": 2019,
+        "Value": 94.76747
+      },
+      {
+        "Country": "India",
+        "Year": 2020,
+        "Value": 95.675096
+      },
+      {
+        "Country": "India",
+        "Year": 2021,
+        "Value": 95.889923
+      },
+      {
+        "Country": "India",
+        "Year": 2022,
+        "Value": 96.540001
+      },
+      {
+        "Country": "India",
+        "Year": 2023,
+        "Value": 97.040001
+      },
+      {
+        "Country": "India",
+        "Year": 2024,
+        "Value": 97.3386
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2005,
+        "Value": 65.089996
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2006,
+        "Value": 69.169998
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2007,
+        "Value": 66.279999
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2008,
+        "Value": 71.110001
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2009,
+        "Value": 70.68
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2010,
+        "Value": 71.260002
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2011,
+        "Value": 70.769997
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2012,
+        "Value": 72.580002
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2013,
+        "Value": 71.639999
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2014,
+        "Value": 72.800003
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2017,
+        "Value": 74.529999
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2018,
+        "Value": 71.989998
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2019,
+        "Value": 72.699997
+      },
+      {
+        "Country": "Pakistan",
+        "Year": 2021,
+        "Value": 73.129997
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2001,
+        "Value": 95.589996
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2006,
+        "Value": 97.480003
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2008,
+        "Value": 97.980003
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2010,
+        "Value": 98.160004
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2014,
+        "Value": 98.456904
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2015,
+        "Value": 98.399287
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2016,
+        "Value": 98.690002
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2017,
+        "Value": 98.860001
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2018,
+        "Value": 98.779999
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2019,
+        "Value": 98.970001
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2020,
+        "Value": 98.860001
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2021,
+        "Value": 98.93
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2022,
+        "Value": 98.809998
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2023,
+        "Value": 99.110001
+      },
+      {
+        "Country": "Sri Lanka",
+        "Year": 2024,
+        "Value": 98.870003
+      }
+    ]
+  },
+  "params": [
+    {
+      "name": "countryPick",
+      "select": {
+        "type": "point",
+        "fields": [
+          "Country"
+        ]
+      },
+      "bind": "legend"
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2.5
+  },
+  "encoding": {
+    "x": {
+      "field": "Year",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "zero": false,
+        "domain": [
+          2001,
+          2024
+        ],
+        "nice": false
+      },
+      "axis": {
+        "format": "d",
+        "grid": false,
+        "tickMinStep": 1,
+        "values": [
+          2001,
+          2004,
+          2008,
+          2012,
+          2016,
+          2020,
+          2024
+        ]
+      }
+    },
+    "y": {
+      "field": "Value",
+      "type": "quantitative",
+      "scale": {
+        "zero": false
+      },
+      "title": "Youth literacy rate (%)"
+    },
+    "color": {
+      "field": "Country",
+      "type": "nominal",
+      "legend": {
+        "direction": "horizontal",
+        "orient": "bottom",
+        "title": null
+      },
+      "scale": {
+        "domain": [
+          "Bangladesh",
+          "India",
+          "Pakistan",
+          "Sri Lanka"
+        ],
+        "range": [
+          "#00876C",
+          "#E69F00",
+          "#5470C6",
+          "#B44E76"
+        ]
+      }
+    },
+    "opacity": {
+      "condition": {
+        "param": "countryPick",
+        "value": 1
+      },
+      "value": 0.15
+    },
+    "tooltip": [
+      {
+        "field": "Country",
+        "type": "nominal"
+      },
+      {
+        "field": "Year",
+        "type": "quantitative",
+        "format": "d"
+      },
+      {
+        "field": "Value",
+        "type": "quantitative",
+        "format": ".2f",
+        "title": "Literacy rate (%)"
+      }
+    ]
+  },
+  "config": {
+    "axis": {
+      "domain": false,
+      "gridColor": "#E8E8E8",
+      "labelFontSize": 12,
+      "titleFontSize": 12
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}
