@@ -1,0 +1,192 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 550,
+  "height": 300,
+  "title": {
+    "text": "Bank of England interest rate, 2000-2025",
+    "subtitle": [
+      "Source: Bank of England via Hawkdove"
+    ],
+    "anchor": "start",
+    "font": "Georgia, 'Times New Roman', serif",
+    "fontSize": 21,
+    "fontWeight": "normal",
+    "color": "#000000",
+    "subtitleFont": "Georgia, 'Times New Roman', serif",
+    "subtitleFontSize": 12.5,
+    "subtitleColor": "#0b0b0b",
+    "subtitlePadding": 6,
+    "subtitleLineHeight": 17,
+    "offset": 22
+  },
+  "data": {
+    "url": "https://naina-jose.github.io/data/cc5_bank_rate.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "Date": "utc:%Y-%m-%d",
+        "Bank_Rate": "number",
+        "Change": "number"
+      }
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "Date",
+      "type": "temporal",
+      "title": "Year",
+      "scale": {
+        "type": "utc",
+        "domain": [
+          {"year": 2000, "month": 1, "date": 1, "utc": true},
+          {"year": 2025, "month": 12, "date": 31, "utc": true}
+        ]
+      },
+      "axis": {
+        "format": "%Y",
+        "grid": false,
+        "values": [
+          {"year": 2000, "utc": true},
+          {"year": 2005, "utc": true},
+          {"year": 2010, "utc": true},
+          {"year": 2015, "utc": true},
+          {"year": 2020, "utc": true},
+          {"year": 2025, "utc": true}
+        ]
+      }
+    },
+    "y": {
+      "field": "Bank_Rate",
+      "type": "quantitative",
+      "title": "Interest Rate",
+      "scale": {"domain": [0, 6.25]},
+      "axis": {
+        "values": [0, 1, 2, 3, 4, 5, 6],
+        "labelExpr": "datum.value + '%'"
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "interpolate": "step-after",
+        "strokeWidth": 2.2,
+        "strokeJoin": "round",
+        "color": "#222c6ad4"
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [{"op": "row_number", "as": "rank"}],
+          "sort": [{"field": "Date", "order": "descending"}]
+        },
+        {"filter": "datum.rank === 1"},
+        {"calculate": "format(datum.Bank_Rate, '.2~f') + '%'", "as": "rateLabel"}
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "circle",
+            "size": 55,
+            "color": "#1f2e84",
+            "opacity": 1,
+            "stroke": "white",
+            "strokeWidth": 1.5
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 9,
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "color": "#ce8715"
+          },
+          "encoding": {"text": {"field": "rateLabel"}}
+        }
+      ]
+    },
+    {
+      "data": {
+        "values": [
+          {"Date": "2009-03-05", "Bank_Rate": 0.5, "labelY": 2.3, "textSide": "right", "label": "Global financial crisis"},
+          {"Date": "2020-03-19", "Bank_Rate": 0.1, "labelY": 2.3, "textSide": "left", "label": "Covid-19 pandemic"},
+          {"Date": "2023-08-03", "Bank_Rate": 5.25, "labelY": 5.85, "textSide": "left", "label": "Post-pandemic peak"}
+        ],
+        "format": {"parse": {"Date": "utc:'%Y-%m-%d'"}}
+      },
+      "transform": [
+        {"calculate": "datum.labelY - 0.2", "as": "ruleTop"}
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#aa2a0d",
+            "strokeWidth": 1,
+            "strokeDash": [2, 2]
+          },
+          "encoding": {"y2": {"field": "ruleTop"}}
+        },
+        {
+          "mark": {
+            "type": "circle",
+            "size": 38,
+            "color": "#761b32",
+            "opacity": 1,
+            "stroke": "white",
+            "strokeWidth": 1.5
+          }
+        },
+        {
+          "transform": [{"filter": "datum.textSide === 'right'"}],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "dx": -2,
+            "fontSize": 11,
+            "fontStyle": "italic",
+            "color": "#6b5d5a"
+          },
+          "encoding": {
+            "y": {"field": "labelY", "type": "quantitative"},
+            "text": {"field": "label"}
+          }
+        },
+        {
+          "transform": [{"filter": "datum.textSide === 'left'"}],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "baseline": "middle",
+            "dx": 2,
+            "fontSize": 11,
+            "fontStyle": "italic",
+            "color": "#6b5d5a"
+          },
+          "encoding": {
+            "y": {"field": "labelY", "type": "quantitative"},
+            "text": {"field": "label"}
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "Helvetica Neue, Arial, sans-serif",
+    "view": {"stroke": null},
+    "axis": {
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 8,
+      "labelFontSize": 11.5,
+      "labelColor": "#6b5d5a",
+      "gridColor": "#eee4e1",
+      "gridDash": [2, 3]
+    }
+  }
+}
