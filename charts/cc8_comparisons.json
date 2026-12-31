@@ -1,0 +1,185 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "values": [
+      {
+        "Drink": "Cappuccino",
+        "Outcome": "Cheaper",
+        "Count": 296,
+        "Share": 0.13411871318531943
+      },
+      {
+        "Drink": "Cappuccino",
+        "Outcome": "Same price",
+        "Count": 1700,
+        "Share": 0.7702763932940644
+      },
+      {
+        "Drink": "Cappuccino",
+        "Outcome": "Dearer",
+        "Count": 211,
+        "Share": 0.09560489352061623
+      },
+      {
+        "Drink": "Flat white",
+        "Outcome": "Cheaper",
+        "Count": 1008,
+        "Share": 0.45672859084730405
+      },
+      {
+        "Drink": "Flat white",
+        "Outcome": "Same price",
+        "Count": 889,
+        "Share": 0.4028092433167195
+      },
+      {
+        "Drink": "Flat white",
+        "Outcome": "Dearer",
+        "Count": 310,
+        "Share": 0.14046216583597643
+      }
+    ]
+  },
+  "width": 405,
+  "height": 230,
+  "title": {
+    "text": "What costs less than a latte?",
+    "anchor": "start",
+    "fontSize": 19,
+    "color": "#570d16",
+    "subtitle": [
+      "Share of cafés by each drink’s price relative to a latte at the same venue",
+      "2,207 cafés across 25 UK city regions · 2025",
+      "Source: LSE Growth Lab, AutoCPI (menu photos)"
+    ],
+    "subtitlePadding": 8,
+    "subtitleLineHeight": 17,
+    "subtitleFontSize": 12,
+    "offset": 18
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "domain": false,
+      "ticks": false,
+      "title": null,
+      "labelPadding": 9,
+      "labelFontSize": 12,
+      "gridColor": "#dfd6cf",
+      "gridDash": [
+        3,
+        4
+      ]
+    }
+  },
+  "encoding": {
+    "y": {
+      "field": "Outcome",
+      "type": "nominal",
+      "sort": [
+        "Cheaper",
+        "Same price",
+        "Dearer"
+      ]
+    },
+    "yOffset": {
+      "field": "Drink",
+      "sort": [
+        "Flat white",
+        "Cappuccino"
+      ]
+    },
+    "x": {
+      "field": "Share",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          1
+        ]
+      },
+      "axis": {
+        "format": ".0%",
+        "values": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "Drink",
+        "type": "nominal"
+      },
+      {
+        "field": "Outcome",
+        "type": "nominal"
+      },
+      {
+        "field": "Count",
+        "type": "quantitative",
+        "title": "Cafés",
+        "format": ","
+      },
+      {
+        "field": "Share",
+        "type": "quantitative",
+        "format": ".1%"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 3,
+        "height": 23
+      },
+      "encoding": {
+        "color": {
+          "field": "Drink",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Flat white",
+              "Cappuccino"
+            ],
+            "range": [
+              "#761b32",
+              "#206e69"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "bottom",
+            "direction": "horizontal",
+            "labelFontSize": 12
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#403436"
+      },
+      "encoding": {
+        "text": {
+          "field": "Share",
+          "type": "quantitative",
+          "format": ".1%"
+        }
+      }
+    }
+  ]
+}

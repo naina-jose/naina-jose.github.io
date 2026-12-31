@@ -1,0 +1,47 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 475, "height": 265,
+  "title": {
+    "text": "Less than half of sampled UK pubs provide a £5 Guinness",
+    "subtitle": ["Share of sampled UK pubs and bars with a median Guinness price of £5 or less", "Source: LSE Growth Lab, AutoCPI (menu photos)"],
+    "anchor": "start", "fontSize": 21, "color": "#050404",
+    "subtitleColor": "#010101", "subtitleFontSize": 12, "subtitlePadding": 8, "subtitleLineHeight": 17, "offset": 20
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/naina-jose/naina-jose.github.io/refs/heads/main/data/cc8_guinness.csv",
+    "format": {"type":"csv","parse":{"Year":"number","Share":"number","AtMostFive":"number","Venues":"number"}}
+  },
+  "encoding": {
+    "y": {"field":"Share","type":"quantitative","scale":{"domain":[0,1]},"axis":{"%":null,"format":".0%","tickCount":5}}
+  },
+  "layer": [
+    {
+      "transform":[{"filter":"datum.Year == 2017"}],
+      "mark":{"type":"rule","color":"#00876C","strokeDash":[6,4],"strokeWidth":1.5},
+      "encoding":{"y":{"datum":0.5}}
+    },
+    {
+      "transform":[{"filter":"datum.Year == 2017"}],
+      "mark":{"type":"text","align":"left","dy":-11,"fontWeight":"bold","color":"#00876C"},
+      "encoding":{"x":{"value":0},"y":{"datum":0.5},"text":{"value":"50% of venues"}}
+    },
+    {
+      "encoding":{
+        "x":{"field":"Year","type":"quantitative","scale":{"zero":false,"nice":false},"axis":{"title":"Year","format":"d","tickMinStep":1,"grid":false}},
+        "tooltip":[
+          {"field":"Year","type":"quantitative","format":"d"},
+          {"field":"Share","type":"quantitative","format":".1%","title":"Share at £5 or less"},
+          {"field":"AtMostFive","type":"quantitative","title":"Venues at £5 or less"},
+          {"field":"Venues","type":"quantitative","title":"Venues sampled"}
+          ]
+      },
+      "layer":[
+        {"mark":{"type":"line","color":"#5470C6","strokeWidth":3,"point":{"fill":"#5470C6","filled":true,"size":78,"stroke":"white","strokeWidth":1.3}}},
+        {"transform":[{"filter":"datum.Year == 2017 || datum.Year == 2025"}],
+         "mark":{"type":"text","dy":17,"fontSize":14,"fontWeight":"bold","color":"#E69F00"},
+         "encoding":{"text":{"field":"Share","type":"quantitative","format":".0%"}}}
+      ]
+    }
+  ],
+  "config":{"view":{"stroke":null},"axis":{"domain":false,"ticks":false,"labelPadding":9,"labelFontSize":12,"gridDash":[3,4],"gridColor":"#e2dcda"}}
+}
