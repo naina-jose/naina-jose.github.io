@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UK Devolution Dashboard | Naina Jose</title>
+
+    <!-- Vega libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #fbf6ef;
+            color: #570d16;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            max-width: 1350px;
+            margin: auto;
+            padding: 30px 5%;
+        }
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #d8c5bf;
+        }
+
+        nav a {
+            color: #570d16;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Dashboard introduction */
+
+        .intro {
+            margin: 45px 0 35px;
+        }
+
+        .kicker {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(36px, 5vw, 62px);
+            font-weight: 400;
+            margin: 15px 0;
+            line-height: 1.1;
+        }
+
+        .description {
+            max-width: 800px;
+            font-size: 17px;
+            line-height: 1.7;
+            color: #554747;
+        }
+
+        .chart-note {
+            font-size: 14px;
+            color: #746363;
+            margin-bottom: 25px;
+        }
+
+        /* Dashboard grid */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .chart-card {
+            background-color: #ffffff;
+            border: 1px solid #eadbd2;
+            border-radius: 16px;
+            padding: 22px;
+            min-width: 0;
+            box-shadow: 0 4px 12px rgba(87, 13, 22, 0.04);
+        }
+
+        .chart-card h2 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-weight: 400;
+            margin: 0 0 20px;
+            color: #570d16;
+        }
+
+        .chart {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .vega-embed {
+            width: 100%;
+            padding: 0;
+        }
+
+        /* Footer */
+
+        footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            padding-bottom: 30px;
+            border-top: 1px solid #d8c5bf;
+            font-size: 14px;
+            color: #746363;
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: #570d16;
+            text-underline-offset: 3px;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 1000px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            main {
+                padding: 25px 5%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <main>
+
+        <!-- Navigation -->
+
+        <nav>
+            <a href="portfolio.html#cc6">
+                ← Back to portfolio
+            </a>
+            <a href="index.html">
+                Home
+            </a>
+            <a href="project.html">
+                Project
+            </a>
+
+        </nav>
+        <section class="intro">
+            <p class="kicker">
+                CC6 &nbsp;
+            </p>
+            <h1>
+                The UK's regional productivity gap
+            </h1>
+            <p class="description">
+                How has labour productivity evolved across the UK?
+                This dashboard compares gross value added per hour
+                worked across six regions and nations between
+                1998 and 2024.
+            </p>
+            <p class="chart-note">
+                GVA per hour worked, UK = 100.
+                The darker grey dashed horizontal line represents
+                the UK average in each year.
+            </p>
+        </section>
+
+
+        <section class="grid">
+            <div class="chart-card">
+                <h2>Scotland</h2>
+                <div class="chart" id="chart1"></div>
+            </div>
+            <div class="chart-card">
+                <h2>Wales</h2>
+                <div class="chart" id="chart2"></div>
+            </div>
+            <div class="chart-card">
+                <h2>Northern Ireland</h2>
+                <div class="chart" id="chart3"></div>
+            </div>
+            <div class="chart-card">
+                <h2>London</h2>
+                <div class="chart" id="chart4"></div>
+            </div>
+            <div class="chart-card">
+                <h2>West Midlands</h2>
+                <div class="chart" id="chart5"></div>
+            </div>
+            <div class="chart-card">
+                <h2>North East</h2>
+                <div class="chart" id="chart6"></div>
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- JavaScript loop-->
+
+    <script>
+        const regions = [
+            "dmoy",  // Scotland
+            "dmow",  // Wales
+            "dmwa",  // Northern Ireland
+            "dmor",  // London
+            "dmon",  // West Midlands
+            "dmob"   // North East
+        ];
+
+        // Base URL for the six raw JSON files
+        const url_base = "https://raw.githubusercontent.com/naina-jose/naina-jose.github.io/main/data/cc6/";
+
+        // Looping through each regional series
+        for (let i = 0; i < regions.length; i++) {
+            const url = url_base + regions[i] + ".json";
+
+            // Defining a single Vega-Lite specification
+            const chart = {
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "width": "container",
+                "height": 200,
+                "background": "transparent",
+                "layer": [
+
+                    // UK average reference line
+                    {
+                        "data": {
+                            "values": [
+                                {"average": 100}
+                            ]
+                        },
+                        "mark": {
+                            "type": "rule",
+                            "color": "#696969",
+                            "strokeDash": [7, 4],
+                            "strokeWidth": 1.8
+                        },
+                        "encoding": {
+
+                            "y": {
+                                "field": "average",
+                                "type": "quantitative",
+                                "title": "GVA per hour (UK = 100)",
+                                "axis": {
+                                    "grid": true,
+                                    "values": [
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140
+                                    ]
+                                },
+                                "scale": {
+                                    "domain": [75, 140],
+                                    "zero": false,
+                                    "nice": false
+                                }
+                            }
+                        }
+                    },
+
+                    // Regional productivity time series
+                    {
+                        "data": {
+                            "url": url,
+
+                            "format": {
+                                "type": "json",
+                                "property": "years",
+
+                                "parse": {
+                                    "year": "number",
+                                    "value": "number"
+                                }
+                            }
+                        },
+                        "transform": [
+                            {
+                                "filter": "isValid(datum.value) && datum.year >= 1998 && datum.year <= 2024"
+                            }
+                        ],
+
+                        "mark": {
+                            "type": "line",
+                            "color": "#761b32",
+                            "strokeWidth": 2.5,
+
+                            "point": {
+                                "filled": true,
+                                "fill": "#761b32",
+                                "size": 22
+                            }
+                        },
+
+                        "encoding": {
+
+                            // X-axis
+                            "x": {
+                                "field": "year",
+                                "type": "quantitative",
+                                "title": "Year",
+
+                                "scale": {
+                                    "zero": false,
+                                    "nice": false
+                                },
+                                "axis": {
+                                    "format": "d",
+                                    "grid": true,
+                                    "values": [
+                                        1998,
+                                        2005,
+                                        2012,
+                                        2019,
+                                        2024
+                                    ],
+                                    "labelAngle": 0
+                                }
+                            },
+
+                            // Y-axis
+                            "y": {
+                                "field": "value",
+                                "type": "quantitative",
+                                "title": "GVA per hour (UK = 100)",
+
+                                "scale": {
+                                    "domain": [75, 140],
+                                    "zero": false,
+                                    "nice": false
+                                },
+
+                                "axis": {
+                                    "grid": true,
+                                    "values": [
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140
+                                    ]
+                                }
+                            },
+                        }
+                    }
+                ],
+
+                // Chart styling
+                "config": {
+                    "view": {
+                        "stroke": null
+                    },
+                    "axis": {
+                        "grid": true,
+                        "gridDash": [3, 4],
+                        "gridColor": "#d6d2d0",
+                        "domain": false,
+                        "ticks": false,
+                        "labelPadding": 8,
+                        "labelFontSize": 11,
+                        "labelColor": "#554747",
+                        "titlePadding": 10,
+                        "titleFontSize": 12,
+                        "titleColor": "#493d3d"
+                    }
+                }
+            };
+            // Embeding all six charts using a single function
+
+            vegaEmbed("#chart" + (i + 1), chart, {
+                actions: false,
+                renderer: "svg"
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
